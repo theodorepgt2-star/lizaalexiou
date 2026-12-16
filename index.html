@@ -104,7 +104,7 @@
       <div class="done" id="done" hidden>
         <h3>Σχεδόν έτοιμο</h3>
         <p id="doneText" style="color:var(--muted);margin:0"></p>
-        <a class="btn" href="https://instagram.com/nai.lsbylizaalexiou" target="_blank" rel="noopener noreferrer">Άνοιξε Instagram</a>
+        <a class="btn" href="https://ig.me/m/nai.lsbylizaalexiou" target="_blank" rel="noopener noreferrer">Άνοιξε Instagram DM</a>
         <button class="btn ghost" type="button" id="again">Νέο μήνυμα</button>
       </div>
     </div>
@@ -142,13 +142,15 @@
     if (!message) { error.textContent = 'Γράψε λίγα λόγια για το τι θες.'; return; }
     error.textContent = '';
     var text = 'Γεια σας, είμαι ' + (name || '—') + '. ' + message + '\nΕπικοινωνία: ' + contact;
+    // Open the DM straight away (inside the submit click, so browsers allow it) and copy the message for pasting.
+    var dm = window.open('https://ig.me/m/nai.lsbylizaalexiou', '_blank', 'noopener');
     var copied = false;
-    try {
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(text).then(function () { doneText.textContent = 'Το μήνυμά σου αντιγράφηκε. Πάτα το κουμπί και κάνε paste στο Instagram DM.'; }, function () { doneText.textContent = 'Πάτα το κουμπί και γράψε μας στο Instagram DM.'; });
-      }
-    } catch (err) { copied = false; }
-    if (!copied && !navigator.clipboard) doneText.textContent = 'Πάτα το κουμπί και γράψε μας στο Instagram DM.';
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(text).then(function () { copied = true; }, function () {});
+    }
+    doneText.textContent = dm
+      ? 'Άνοιξε το Instagram DM. Κάνε paste το μήνυμά σου (αντιγράφηκε αυτόματα).'
+      : 'Πάτα το κουμπί για να ανοίξεις το Instagram DM και γράψε μας.';
     form.hidden = true;
     done.hidden = false;
   });
