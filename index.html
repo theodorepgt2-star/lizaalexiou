@@ -104,6 +104,8 @@
       <div class="done" id="done" hidden>
         <h3>Σχεδόν έτοιμο</h3>
         <p id="doneText" style="color:var(--muted);margin:0"></p>
+        <textarea id="composed" readonly rows="5" style="text-align:left"></textarea>
+        <button class="btn ghost" type="button" id="copy">Αντιγραφή μηνύματος</button>
         <a class="btn" href="https://ig.me/m/nai.lsbylizaalexiou" target="_blank" rel="noopener noreferrer">Άνοιξε Instagram DM</a>
         <button class="btn ghost" type="button" id="again">Νέο μήνυμα</button>
       </div>
@@ -144,15 +146,24 @@
     var text = 'Γεια σας, είμαι ' + (name || '—') + '. ' + message + '\nΕπικοινωνία: ' + contact;
     // Open the DM straight away (inside the submit click, so browsers allow it) and copy the message for pasting.
     var dm = window.open('https://ig.me/m/nai.lsbylizaalexiou', '_blank', 'noopener');
-    var copied = false;
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(text).then(function () { copied = true; }, function () {});
-    }
+    document.getElementById('composed').value = text;
     doneText.textContent = dm
-      ? 'Άνοιξε το Instagram DM. Κάνε paste το μήνυμά σου (αντιγράφηκε αυτόματα).'
-      : 'Πάτα το κουμπί για να ανοίξεις το Instagram DM και γράψε μας.';
+      ? 'Άνοιξε το Instagram DM και κάνε paste το μήνυμά σου. Πάτα «Αντιγραφή» αν χρειαστεί.'
+      : 'Πάτα «Άνοιξε Instagram DM», και μετά «Αντιγραφή» και paste το μήνυμά σου.';
     form.hidden = true;
     done.hidden = false;
+  });
+
+  document.getElementById('copy').addEventListener('click', function () {
+    var box = document.getElementById('composed');
+    var btn = this;
+    box.select();
+    var done = function () { btn.textContent = 'Αντιγράφηκε ✓'; };
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(box.value).then(done, function () { document.execCommand('copy'); done(); });
+    } else {
+      document.execCommand('copy'); done();
+    }
   });
 
   document.getElementById('again').addEventListener('click', function () {
