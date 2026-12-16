@@ -22,6 +22,11 @@
   .brand img { width: 48px; height: 48px; border-radius: 50%; }
   .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1px solid var(--gold); background: linear-gradient(120deg, var(--gold-deep), var(--gold) 60%); color: var(--bg); font: 600 16px system-ui; text-decoration: none; cursor: pointer; }
   .btn.ghost { background: transparent; color: var(--gold); }
+  .btn:hover { filter: brightness(1.08); }
+  .btn:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  input:focus, textarea:focus { border-color: var(--gold); }
+  form .btn { width: 100%; }
+  @media (min-width: 640px) { form .btn { width: auto; justify-self: start; } }
   .eyebrow { font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); margin: 0 0 8px; }
   .hero { position: relative; min-height: 78svh; display: flex; align-items: flex-end; justify-content: center; text-align: center; padding: 120px 0 64px; overflow: hidden; }
   .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; z-index: -2; }
@@ -38,6 +43,7 @@
   .card p { color: var(--muted); font-size: 14px; flex: 1; margin: 8px 0 16px; }
   .meta { display: flex; justify-content: space-between; align-items: end; color: var(--muted); font-size: 14px; }
   .price { font: 600 34px Georgia, serif; color: var(--gold); }
+  .steps-wrap { padding-top: 24px; padding-bottom: 24px; }
   .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
   .steps li { background: var(--card); border-radius: 16px; padding: 14px 18px; display: flex; gap: 12px; align-items: center; }
   .num { width: 34px; height: 34px; border-radius: 50%; background: var(--gold); color: var(--bg); display: grid; place-items: center; font: 600 16px Georgia, serif; flex-shrink: 0; }
@@ -49,7 +55,7 @@
   .error { color: #f4a19a; font-size: 14px; min-height: 20px; margin: 0; }
   .done { text-align: center; display: grid; gap: 14px; justify-items: center; }
   .done[hidden], form[hidden] { display: none; }
-  footer { text-align: center; color: var(--muted); font-size: 14px; padding: 40px 20px 56px; border-top: 1px solid var(--line); margin-top: 40px; }
+  footer { text-align: center; color: var(--muted); font-size: 14px; padding: 40px 20px 56px; border-top: 1px solid var(--line); margin-top: 48px; }
   footer img { width: 88px; height: 88px; border-radius: 50%; display: block; margin: 0 auto 12px; }
   @media (min-width: 640px) { .form-row { grid-template-columns: 1fr 1fr; } .form-row { display: grid; gap: 16px; } }
 </style>
@@ -74,14 +80,14 @@
   <section class="wrap" id="services">
     <div class="head"><p class="eyebrow">Υπηρεσίες</p><h2>Τιμές &amp; διάρκεια</h2></div>
     <div class="grid">
-      <article class="card"><h3>Χτιστά νύχια</h3><p>Ανθεκτικά, κομψά νύχια στο σχήμα και μήκος που θέλεις.</p><div class="meta"><span>~3 ώρες</span><span class="price">€35</span></div><a class="btn ghost" style="margin-top:16px" href="#contact">Ρώτα για αυτή την υπηρεσία</a></article>
-      <article class="card"><h3>Συντήρηση</h3><p>Ανανέωση και γέμισμα για να μένουν τα νύχια σου άψογα.</p><div class="meta"><span>~2 ώρες</span><span class="price">€25</span></div><a class="btn ghost" style="margin-top:16px" href="#contact">Ρώτα για αυτή την υπηρεσία</a></article>
-      <article class="card"><h3>Gel tips</h3><p>Γρήγορο μήκος με tips και τέλειο φινίρισμα gel.</p><div class="meta"><span>~1 ώρα</span><span class="price">€15</span></div><a class="btn ghost" style="margin-top:16px" href="#contact">Ρώτα για αυτή την υπηρεσία</a></article>
-      <article class="card"><h3>Ημιμόνιμο</h3><p>Λαμπερό χρώμα που κρατάει, στα φυσικά σου νύχια.</p><div class="meta"><span>~1 ώρα</span><span class="price">€15</span></div><a class="btn ghost" style="margin-top:16px" href="#contact">Ρώτα για αυτή την υπηρεσία</a></article>
+      <article class="card"><h3>Χτιστά νύχια</h3><p>Ανθεκτικά, κομψά νύχια στο σχήμα και μήκος που θέλεις.</p><div class="meta"><span>~3 ώρες</span><span class="price">€35</span></div><a class="btn ghost" style="margin-top:16px" href="#contact">Ρώτα για αυτή</a></article>
+      <article class="card"><h3>Συντήρηση</h3><p>Ανανέωση και γέμισμα για να μένουν τα νύχια σου άψογα.</p><div class="meta"><span>~2 ώρες</span><span class="price">€25</span></div><a class="btn ghost" style="margin-top:16px" href="#contact">Ρώτα για αυτή</a></article>
+      <article class="card"><h3>Gel tips</h3><p>Γρήγορο μήκος με tips και τέλειο φινίρισμα gel.</p><div class="meta"><span>~1 ώρα</span><span class="price">€15</span></div><a class="btn ghost" style="margin-top:16px" href="#contact">Ρώτα για αυτή</a></article>
+      <article class="card"><h3>Ημιμόνιμο</h3><p>Λαμπερό χρώμα που κρατάει, στα φυσικά σου νύχια.</p><div class="meta"><span>~1 ώρα</span><span class="price">€15</span></div><a class="btn ghost" style="margin-top:16px" href="#contact">Ρώτα για αυτή</a></article>
     </div>
   </section>
 
-  <section class="wrap">
+  <section class="wrap steps-wrap">
     <ol class="steps">
       <li><span class="num">1</span>Στέλνεις μήνυμα</li>
       <li><span class="num">2</span>Συζητάτε την ώρα στο Instagram</li>
@@ -94,8 +100,8 @@
     <div class="contact">
       <form id="form" novalidate>
         <div class="form-row">
-          <label>Όνομα<input id="name" autocomplete="name" maxlength="80"></label>
-          <label>Τηλέφωνο ή email<input id="contactField" autocomplete="tel" maxlength="120"></label>
+          <label>Όνομα<input id="name" autocomplete="given-name" maxlength="80" placeholder="Το όνομά σου"></label>
+          <label>Τηλέφωνο ή email<input id="contactField" autocomplete="tel" inputmode="tel" maxlength="120" placeholder="69xxxxxxxx ή email"></label>
         </div>
         <label>Μήνυμα<textarea id="message" maxlength="1000" placeholder="Τι υπηρεσία θες, και πότε σε βολεύει;"></textarea></label>
         <p class="error" id="error" role="alert"></p>
@@ -103,7 +109,7 @@
       </form>
       <div class="done" id="done" hidden>
         <h3>Σχεδόν έτοιμο</h3>
-        <p id="doneText" style="color:var(--muted);margin:0"></p>
+        <p id="doneText" role="status" style="color:var(--muted);margin:0"></p>
         <textarea id="composed" readonly rows="5" style="text-align:left"></textarea>
         <button class="btn ghost" type="button" id="copy">Αντιγραφή μηνύματος</button>
         <a class="btn" href="https://ig.me/m/nai.lsbylizaalexiou" target="_blank" rel="noopener noreferrer">Άνοιξε Instagram DM</a>
