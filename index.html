@@ -144,11 +144,22 @@
     if (!message) { error.textContent = 'Γράψε λίγα λόγια για το τι θες.'; return; }
     error.textContent = '';
     var text = 'Γεια σας, είμαι ' + (name || '—') + '. ' + message + '\nΕπικοινωνία: ' + contact;
-    document.getElementById('composed').value = text;
-    // Copy inside the tap so phones allow it, then open the DM. The visitor pastes the copied message.
-    if (navigator.clipboard) { navigator.clipboard.writeText(text).catch(function () {}); }
+    var box = document.getElementById('composed');
+    box.value = text;
+    // Copy first, inside the tap, so phones allow it. Then open the DM.
+    box.select();
+    box.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+    var finish = function (copied) {
+      doneText.textContent = copied
+        ? 'Το μήνυμά σου αντιγράφηκε. Στο Instagram DM, πάτα παρατεταμένα και επίλεξε «Paste», μετά αποστολή.'
+        : 'Πάτα «Αντιγραφή», μετά στο Instagram DM πάτα παρατεταμένα και επίλεξε «Paste».';
+    };
     window.open('https://ig.me/m/nai.lsbylizaalexiou', '_blank', 'noopener');
-    doneText.textContent = 'Άνοιξε το Instagram DM και κάνε paste το μήνυμά σου. Αν δεν έχει αντιγραφεί, πάτα «Αντιγραφή».';
+    if (ok) { finish(true); }
+    else if (navigator.clipboard) { navigator.clipboard.writeText(text).then(function () { finish(true); }, function () { finish(false); }); }
+    else { finish(false); }
     form.hidden = true;
     done.hidden = false;
   });
