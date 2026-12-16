@@ -86,7 +86,6 @@ function Header() {
 function TrustLine() {
   return (
     <ul className="flex flex-wrap gap-x-4 gap-y-1.5 text-[13px] text-foreground/85">
-            <li className="flex items-center gap-1.5"><Clock className="size-3.5 text-primary" />Καθημερινές 15:00–19:00, ΣΚ από 10:00</li>
       <li className="flex items-center gap-1.5"><Check className="size-3.5 text-primary" />Επιβεβαίωση σύντομα</li>
     </ul>
   );

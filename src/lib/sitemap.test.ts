@@ -7,7 +7,7 @@ describe("public sitemap inventory", () => {
     const root = createRootRoute({ staticData: { sitemap: false } });
     const home = createRoute({ getParentRoute: () => root, path: "/", staticData: { sitemap: true } });
     const admin = createRoute({ getParentRoute: () => root, path: "admin", staticData: { sitemap: "exclude-subtree" } });
-    const child = createRoute({ getParentRoute: () => admin, path: "bookings", staticData: { sitemap: true } });
+    const child = createRoute({ getParentRoute: () => admin, path: "services", staticData: { sitemap: true } });
     const sitemap = createRoute({ getParentRoute: () => root, path: "sitemap.xml", staticData: { sitemap: false } });
     const router = createRouter({ routeTree: root.addChildren([home, admin.addChildren([child]), sitemap]) });
     expect(sitemapStaticPaths(router)).toEqual(["/"]);
