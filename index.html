@@ -134,6 +134,23 @@
     return value.replace(/\D/g, '').length >= 6 ? '' : 'Αυτός ο αριθμός δεν φαίνεται σωστός. Δοκίμασε ξανά.';
   }
 
+  function copyText(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '0';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var name = document.getElementById('name').value.trim();
@@ -144,36 +161,28 @@
     if (!message) { error.textContent = 'Γράψε λίγα λόγια για το τι θες.'; return; }
     error.textContent = '';
     var text = 'Γεια σας, είμαι ' + (name || '—') + '. ' + message + '\nΕπικοινωνία: ' + contact;
-    var box = document.getElementById('composed');
-    box.value = text;
-    // Copy first, inside the tap, so phones allow it. Then open the DM.
-    box.select();
-    box.setSelectionRange(0, text.length);
-    var ok = false;
-    try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+    document.getElementById('composed').value = text;
+    // Show the success screen first: hidden elements cannot be selected or copied.
+    form.hidden = true;
+    done.hidden = false;
+    var ok = copyText(text);
+    window.open('https://ig.me/m/nai.lsbylizaalexiou', '_blank', 'noopener');
     var finish = function (copied) {
       doneText.textContent = copied
         ? 'Το μήνυμά σου αντιγράφηκε. Στο Instagram DM, πάτα παρατεταμένα και επίλεξε «Paste», μετά αποστολή.'
         : 'Πάτα «Αντιγραφή», μετά στο Instagram DM πάτα παρατεταμένα και επίλεξε «Paste».';
     };
-    window.open('https://ig.me/m/nai.lsbylizaalexiou', '_blank', 'noopener');
     if (ok) { finish(true); }
     else if (navigator.clipboard) { navigator.clipboard.writeText(text).then(function () { finish(true); }, function () { finish(false); }); }
     else { finish(false); }
-    form.hidden = true;
-    done.hidden = false;
   });
 
   document.getElementById('copy').addEventListener('click', function () {
-    var box = document.getElementById('composed');
     var btn = this;
-    box.select();
+    var text = document.getElementById('composed').value;
     var done = function () { btn.textContent = 'Αντιγράφηκε ✓'; };
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(box.value).then(done, function () { document.execCommand('copy'); done(); });
-    } else {
-      document.execCommand('copy'); done();
-    }
+    if (copyText(text)) { done(); }
+    else if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done, function () {}); }
   });
 
   document.getElementById('again').addEventListener('click', function () {
