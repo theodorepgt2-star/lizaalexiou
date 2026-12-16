@@ -145,15 +145,10 @@
     error.textContent = '';
     var text = 'Γεια σας, είμαι ' + (name || '—') + '. ' + message + '\nΕπικοινωνία: ' + contact;
     document.getElementById('composed').value = text;
-    // Phones: open the share menu with the message ready, so the visitor picks Instagram and the salon's chat.
-    if (navigator.share && navigator.canShare && navigator.canShare({ text: text })) {
-      navigator.share({ text: text, title: 'LIZA Nails Salon' }).catch(function () {});
-      doneText.textContent = 'Διάλεξε Instagram, μετά τη συνομιλία του salon, και πάτα αποστολή.';
-    } else {
-      // Desktop and other browsers: open the DM and let the visitor paste the copied message.
-      window.open('https://ig.me/m/nai.lsbylizaalexiou', '_blank', 'noopener');
-      doneText.textContent = 'Άνοιξε το Instagram DM και κάνε paste το μήνυμά σου. Πάτα «Αντιγραφή» αν χρειαστεί.';
-    }
+    // Copy inside the tap so phones allow it, then open the DM. The visitor pastes the copied message.
+    if (navigator.clipboard) { navigator.clipboard.writeText(text).catch(function () {}); }
+    window.open('https://ig.me/m/nai.lsbylizaalexiou', '_blank', 'noopener');
+    doneText.textContent = 'Άνοιξε το Instagram DM και κάνε paste το μήνυμά σου. Αν δεν έχει αντιγραφεί, πάτα «Αντιγραφή».';
     form.hidden = true;
     done.hidden = false;
   });
