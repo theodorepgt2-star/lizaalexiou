@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LIZA Nails Salon | Nail Art</title>
+<meta name="description" content="LIZA Nails Salon: χτιστά νύχια, ημιμόνιμο, gel tips και nail art. Στείλε μας μήνυμα στο Instagram.">
+<link rel="icon" href="images/logo.jpg">
+<style>
+  :root {
+    --bg: #2b2206; --card: #3a2e0b; --gold: #d9c280; --gold-deep: #9f8026;
+    --cream: #fbf8e8; --muted: #cbbf9a; --line: rgba(217, 194, 128, .25);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--cream); font: 16px/1.6 system-ui, sans-serif; }
+  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 600; line-height: 1.1; margin: 0; }
+  a { color: var(--gold); }
+  .wrap { max-width: 960px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; }
+  .brand { display: flex; align-items: center; gap: 10px; font: 600 18px Georgia, serif; color: var(--cream); text-decoration: none; }
+  .brand img { width: 48px; height: 48px; border-radius: 50%; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1px solid var(--gold); background: linear-gradient(120deg, var(--gold-deep), var(--gold) 60%); color: var(--bg); font: 600 16px system-ui; text-decoration: none; cursor: pointer; }
+  .btn.ghost { background: transparent; color: var(--gold); }
+  .eyebrow { font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); margin: 0 0 8px; }
+  .hero { padding: 72px 0 56px; text-align: center; }
+  .hero h1 { font-size: clamp(36px, 7vw, 60px); }
+  .hero h1 em { color: var(--gold); }
+  .hero p { color: var(--muted); max-width: 560px; margin: 18px auto 28px; }
+  section { padding: 48px 0; }
+  .head { margin-bottom: 24px; }
+  .head h2 { font-size: clamp(28px, 5vw, 40px); }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 24px; display: flex; flex-direction: column; }
+  .card h3 { font-size: 24px; }
+  .card p { color: var(--muted); font-size: 14px; flex: 1; margin: 8px 0 16px; }
+  .meta { display: flex; justify-content: space-between; align-items: end; color: var(--muted); font-size: 14px; }
+  .price { font: 600 34px Georgia, serif; color: var(--gold); }
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .steps li { background: var(--card); border-radius: 16px; padding: 14px 18px; display: flex; gap: 12px; align-items: center; }
+  .num { width: 34px; height: 34px; border-radius: 50%; background: var(--gold); color: var(--bg); display: grid; place-items: center; font: 600 16px Georgia, serif; flex-shrink: 0; }
+  .contact { background: var(--card); border: 1px solid var(--line); border-radius: 32px; padding: 28px; }
+  form { display: grid; gap: 16px; }
+  label { display: grid; gap: 6px; font-size: 14px; color: var(--muted); }
+  input, textarea { font: 16px system-ui; color: var(--cream); background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; width: 100%; }
+  textarea { min-height: 110px; resize: vertical; }
+  .error { color: #f4a19a; font-size: 14px; min-height: 20px; margin: 0; }
+  .done { text-align: center; display: grid; gap: 14px; justify-items: center; }
+  .done[hidden], form[hidden] { display: none; }
+  footer { text-align: center; color: var(--muted); font-size: 14px; padding: 40px 20px 56px; border-top: 1px solid var(--line); margin-top: 40px; }
+  footer img { width: 88px; height: 88px; border-radius: 50%; display: block; margin: 0 auto 12px; }
+  @media (min-width: 640px) { .form-row { grid-template-columns: 1fr 1fr; } .form-row { display: grid; gap: 16px; } }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#top"><img src="images/logo.jpg" alt="Λογότυπο LIZA Nails Salon">LIZA Nails Salon</a>
+  <a class="btn ghost" href="#contact">Επικοινωνία</a>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <p class="eyebrow">Nail Art</p>
+    <h1>Νύχια που φαίνονται <em>τέλεια</em>, όσο τα ονειρεύτηκες.</h1>
+    <p>Χτιστά, ημιμόνιμο, gel tips και nail art με 3D λουλούδια και σχέδια.</p>
+    <a class="btn" href="#contact">Στείλε μήνυμα</a>
+  </div>
+
+  <section class="wrap" id="services">
+    <div class="head"><p class="eyebrow">Υπηρεσίες</p><h2>Τιμές &amp; διάρκεια</h2></div>
+    <div class="grid">
+      <article class="card"><h3>Χτιστά νύχια</h3><p>Ανθεκτικά, κομψά νύχια στο σχήμα και μήκος που θέλεις.</p><div class="meta"><span>~3 ώρες</span><span class="price">€35</span></div><a class="btn ghost" style="margin-top:16px" href="#contact">Ρώτα για αυτή την υπηρεσία</a></article>
+      <article class="card"><h3>Συντήρηση</h3><p>Ανανέωση και γέμισμα για να μένουν τα νύχια σου άψογα.</p><div class="meta"><span>~2 ώρες</span><span class="price">€25</span></div><a class="btn ghost" style="margin-top:16px" href="#contact">Ρώτα για αυτή την υπηρεσία</a></article>
+      <article class="card"><h3>Gel tips</h3><p>Γρήγορο μήκος με tips και τέλειο φινίρισμα gel.</p><div class="meta"><span>~1 ώρα</span><span class="price">€15</span></div><a class="btn ghost" style="margin-top:16px" href="#contact">Ρώτα για αυτή την υπηρεσία</a></article>
+      <article class="card"><h3>Ημιμόνιμο</h3><p>Λαμπερό χρώμα που κρατάει, στα φυσικά σου νύχια.</p><div class="meta"><span>~1 ώρα</span><span class="price">€15</span></div><a class="btn ghost" style="margin-top:16px" href="#contact">Ρώτα για αυτή την υπηρεσία</a></article>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <ol class="steps">
+      <li><span class="num">1</span>Στέλνεις μήνυμα</li>
+      <li><span class="num">2</span>Συζητάτε την ώρα στο Instagram</li>
+      <li><span class="num">3</span>Παίρνεις επιβεβαίωση</li>
+    </ol>
+  </section>
+
+  <section class="wrap" id="contact">
+    <div class="head" style="text-align:center"><p class="eyebrow">Επικοινωνία</p><h2>Γράψε μας</h2></div>
+    <div class="contact">
+      <form id="form" novalidate>
+        <div class="form-row">
+          <label>Όνομα<input id="name" autocomplete="name" maxlength="80"></label>
+          <label>Τηλέφωνο ή email<input id="contactField" autocomplete="tel" maxlength="120"></label>
+        </div>
+        <label>Μήνυμα<textarea id="message" maxlength="1000" placeholder="Τι υπηρεσία θες, και πότε σε βολεύει;"></textarea></label>
+        <p class="error" id="error" role="alert"></p>
+        <button class="btn" type="submit">Στείλε μήνυμα</button>
+      </form>
+      <div class="done" id="done" hidden>
+        <h3>Σχεδόν έτοιμο</h3>
+        <p id="doneText" style="color:var(--muted);margin:0"></p>
+        <a class="btn" href="https://instagram.com/nai.lsbylizaalexiou" target="_blank" rel="noopener noreferrer">Άνοιξε Instagram</a>
+        <button class="btn ghost" type="button" id="again">Νέο μήνυμα</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <img src="images/logo.jpg" alt="">
+  <p><a href="https://instagram.com/nai.lsbylizaalexiou" target="_blank" rel="noopener noreferrer">@nai.lsbylizaalexiou</a></p>
+  <p>© 2026 LIZA Nails Salon</p>
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById('form');
+  var error = document.getElementById('error');
+  var done = document.getElementById('done');
+  var doneText = document.getElementById('doneText');
+  var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  function check(value) {
+    value = value.trim();
+    if (!value) return 'Συμπλήρωσε τηλέφωνο ή email για να σου στείλουμε επιβεβαίωση.';
+    if (value.indexOf('@') !== -1) return EMAIL.test(value) ? '' : 'Αυτή η email δεν φαίνεται σωστή. Δοκίμασε ξανά.';
+    return value.replace(/\D/g, '').length >= 6 ? '' : 'Αυτός ο αριθμός δεν φαίνεται σωστός. Δοκίμασε ξανά.';
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('name').value.trim();
+    var contact = document.getElementById('contactField').value.trim();
+    var message = document.getElementById('message').value.trim();
+    var msg = check(contact);
+    if (msg) { error.textContent = msg; return; }
+    if (!message) { error.textContent = 'Γράψε λίγα λόγια για το τι θες.'; return; }
+    error.textContent = '';
+    var text = 'Γεια σας, είμαι ' + (name || '—') + '. ' + message + '\nΕπικοινωνία: ' + contact;
+    var copied = false;
+    try {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(function () { doneText.textContent = 'Το μήνυμά σου αντιγράφηκε. Πάτα το κουμπί και κάνε paste στο Instagram DM.'; }, function () { doneText.textContent = 'Πάτα το κουμπί και γράψε μας στο Instagram DM.'; });
+      }
+    } catch (err) { copied = false; }
+    if (!copied && !navigator.clipboard) doneText.textContent = 'Πάτα το κουμπί και γράψε μας στο Instagram DM.';
+    form.hidden = true;
+    done.hidden = false;
+  });
+
+  document.getElementById('again').addEventListener('click', function () {
+    form.hidden = false;
+    done.hidden = true;
+    form.reset();
+  });
+})();
+</script>
+</body>
+</html>

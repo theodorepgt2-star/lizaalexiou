@@ -1,10 +1,5 @@
 # LIZA Nails Salon
 
-Nail salon website.
+Static one-page site. Open `index.html`, or see the GitHub Pages link.
 
-## Development
-
-```sh
-npm i
-npm run dev
-```
+Edit prices in `index.html` and replace `images/logo.jpg` as needed.
