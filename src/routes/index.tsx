@@ -102,7 +102,7 @@ function Hero() {
         <div className="max-w-xl space-y-4">
           <p className="eyebrow">Nail Artist</p>
           <h1 className="text-[2.35rem] leading-[1.05] sm:text-5xl md:text-6xl">
-            Νύχια που φαίνονται <span className="text-gradient italic">τέλεια</span>, όσο τα όσο ονειρεύτηκες.
+            Νύχια που φαίνονται <span className="text-gradient italic">τέλεια</span>, όσο τα ονειρεύτηκες.
           </h1>
           <p className="text-base text-foreground/85 md:text-lg">Χτιστά, ημιμόνιμο και nail art με 3D λουλούδια και σχέδια.</p>
           <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:gap-5">
